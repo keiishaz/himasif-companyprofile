@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HIMASIF Universitas Bengkulu
 
-## Getting Started
+Situs profil dan dashboard HIMASIF Universitas Bengkulu. Aplikasi memakai Next.js, Prisma, dan MySQL.
 
-First, run the development server:
+## Menjalankan secara lokal
 
-```bash
+Gunakan Node.js 24 dan MySQL 8, misalnya MySQL bawaan Laragon.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [localhost:3000](http://localhost:3000). Saat database belum dikonfigurasi, situs publik menampilkan konten dari kode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mengaktifkan dashboard
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Buat database MySQL berkarakter `utf8mb4` dan akun database dengan akses ke database tersebut.
+2. Salin [.env.example](.env.example) ke `.env`, lalu isi `DATABASE_URL` dan `SITE_URL`. Gunakan encoding URL pada kata sandi MySQL yang mengandung karakter khusus.
+3. Terapkan migrasi dengan `npm run db:migrate`.
+4. Untuk akun baru, isi `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dengan kata sandi 12–128 karakter, lalu jalankan `npm run admin:create`. Hapus `ADMIN_PASSWORD` dari `.env` setelah akun dibuat. Perintah ini hanya membuat akun baru. Akun lama tetap dapat masuk dengan kata sandinya.
+5. Mulai situs dan masuk di [localhost:3000/login](http://localhost:3000/login).
 
-## Learn More
+Pada versi yang masih memakai CMS lama, cadangkan database sebelum migrasi. Migrasi memindahkan nama pengurus dan foto ke struktur baru, lalu menghapus tabel pengaturan statis. Jalankan `npx prisma generate` dan mulai ulang server setelah perubahan skema pada instalasi yang sudah berjalan.
 
-To learn more about Next.js, take a look at the following resources:
+## Mengelola konten
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Pengurus** mengatur teks periode kepengurusan, nama BPI, dan nama kepala divisi. Saat berganti kepengurusan, simpan teks periode yang baru lalu perbarui nama dan foto di daftar yang sama. Buka halaman sunting untuk mengganti atau memotong foto utama maupun foto kedua ke format persegi. Galeri divisi dikelola terpisah dari foto kepala divisi.
+- **Kegiatan** membuat, menyunting, menerbitkan, dan menghapus liputan. Foto diunggah lewat formulir kegiatan. Kegiatan di database baru dimulai dengan daftar kosong.
+- Profil, visi dan misi, statistik, foto beranda, daftar divisi, SIMAKSIF, dan kontak dibaca dari [src/data/himasif.ts](src/data/himasif.ts).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pemeriksaan lokal
 
-## Deploy on Vercel
+```sh
+npm run lint
+npm test
+npm run build
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Untuk produksi, gunakan HTTPS pada `SITE_URL`. URL situs juga mengaktifkan canonical URL, gambar Open Graph, dan sitemap.

@@ -1,0 +1,81 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model LeadershipSettings {
+  id          Int    @id
+  periodLabel String @db.VarChar(110)
+}
+
+model Officer {
+  slot               String  @id @db.VarChar(100)
+  name               String  @db.VarChar(110)
+  photo              String? @db.VarChar(250)
+  alternatePhoto     String? @db.VarChar(250)
+  fullPhoto          String? @db.VarChar(250)
+  fullAlternatePhoto String? @db.VarChar(250)
+}
+
+model DepartmentPhoto {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  division  String   @db.VarChar(100)
+  src       String   @db.VarChar(250)
+  fullSrc   String?  @db.VarChar(250)
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+
+  @@index([division, createdAt])
+}
+
+model Activity {
+  id          String    @id @default(uuid()) @db.VarChar(36)
+  title       String    @db.VarChar(140)
+  category    String    @db.VarChar(100)
+  description String    @db.Text
+  body        String?   @db.MediumText
+  image       String?   @db.VarChar(250)
+  alt         String?   @db.VarChar(200)
+  url         String?   @db.VarChar(800)
+  date        DateTime? @db.Date
+  position    Int       @default(0)
+  published   Boolean   @default(false)
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, position])
+}
+
+model MediaAsset {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  name      String   @db.VarChar(140)
+  content   Bytes    @db.MediumBlob
+  createdAt DateTime @default(now())
+}
+
+model Admin {
+  id           String    @id @default(uuid()) @db.VarChar(36)
+  email        String    @unique @db.VarChar(254)
+  passwordHash String    @db.VarChar(180)
+  sessions     Session[]
+}
+
+model Session {
+  digest    String   @id @db.Char(64)
+  adminId   String   @db.VarChar(36)
+  expiresAt DateTime
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
+
+model LoginWindow {
+  bucket   Int @id
+  attempts Int
+}

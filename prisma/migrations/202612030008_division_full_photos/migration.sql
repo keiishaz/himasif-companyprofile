@@ -1,0 +1,5 @@
+ALTER TABLE `Officer`
+  ADD COLUMN `fullPhoto` VARCHAR(250) NULL,
+  ADD COLUMN `fullAlternatePhoto` VARCHAR(250) NULL;
+
+ALTER TABLE `DepartmentPhoto` ADD COLUMN `fullSrc` VARCHAR(250) NULL;
