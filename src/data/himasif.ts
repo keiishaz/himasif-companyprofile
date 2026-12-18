@@ -197,7 +197,7 @@ export const contacts: ContactChannel[] = [
     url: "https://youtube.com/@himasifunib?si=6LqlHU00Qs_wblNl",
   },
   { kind: "tiktok", name: "TikTok", description: "Video singkat seputar HIMASIF", url: "https://www.tiktok.com/@himasifunib_" },
-  { kind: "email", name: "Surel", description: "himasifftunib@gmail.com", url: "mailto:himasifftunib@gmail.com" },
+  { kind: "email", name: "Email", description: "himasifftunib@gmail.com", url: "mailto:himasifftunib@gmail.com" },
 ];
 
 export const defaultContent = { organization, direction, statistics, management, activities, simaksif, contacts, heroPhotos };

@@ -28,7 +28,7 @@ export function Footer({ profile: organization = defaults, home = false }: { pro
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} HIMASIF Universitas Bengkulu</p>
-          <p>Dikembangkan oleh <a className="footer-credit" href="https://www.linkedin.com/in/keiishaz/">Keisha Azzahra A</a> · Divisi Kesekretariatan</p>
+          <p>Dikembangkan oleh <a className="footer-credit" href="https://www.linkedin.com/in/keiishaz/">Keisha Azzahra A</a> · Divisi Kesekretariatan 2025/2026</p>
           <a href="#konten">Kembali ke atas</a>
         </div>
       </div>
